@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS Box Model Demo</title>
+    <style>
+      /* Reset & page layout */
+      * {
+        box-sizing: border-box;
+      } /* makes width include padding and border (useful to compare) */
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background: #f5f7fb;
+        color: #111;
+      }
+
+      .stage {
+        width: 90%;
+        max-width: 900px;
+        text-align: center;
+      }
+
+      h1 {
+        margin-bottom: 0.25rem;
+        font-size: 1.25rem;
+      }
+      p.lead {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: #555;
+      }
+
+      /* The demonstrative box (outer) */
+      .box {
+        margin: 24px auto; /* space outside border */
+        width: 320px; /* sets the content box width unless box-sizing changed */
+        background: #fff; /* content background */
+        padding: 24px; /* space between content and border */
+        border: 6px solid #6c8cff; /* border thickness & color */
+        border-radius: 8px;
+        box-shadow: 0 6px 18px rgba(20, 30, 60, 0.08);
+        position: relative;
+        text-align: left;
+      }
+
+      /* Content area styling */
+      .content {
+        background: linear-gradient(
+          180deg,
+          rgba(108, 140, 255, 0.06),
+          rgba(108, 140, 255, 0.03)
+        );
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      /* Visual labels using pseudo elements */
+      .box::before {
+        content: "margin";
+        position: absolute;
+        top: -18px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+      }
+      .box .border-label {
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: #0b57ff;
+        background: #fff;
+        padding: 0 6px;
+      }
+
+      /* helper row showing numeric values (inspect while changing) */
+      .info {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 10px;
+        font-size: 13px;
+        color: #333;
+      }
+
+      /* small example showing different padding/border/margin */
+      .examples {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .examples .small-box {
+        padding: 8px;
+        border: 3px dashed #ff8c6c;
+        margin: 8px;
+        background: #fff;
+        text-align: center;
+        border-radius: 6px;
+      }
+
+      footer {
+        margin-top: 18px;
+        font-size: 13px;
+        color: #666;
+      }
+      code {
+        background: #eef3ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <h1>CSS Box Model — live demo</h1>
+      <p class="lead">
+        Change <code>margin</code>, <code>border</code>, <code>padding</code> or
+        <code>width</code> in the CSS to see how the element's size and spacing
+        change.
+      </p>
+
+      <!-- The main box: margin outside, border, padding, then content -->
+      <div class="box">
+        <span class="border-label">border: 6px</span>
+
+        <div class="content">
+          <strong>Content area</strong>
+          <p style="margin: 8px 0 0 0">
+            This is the content box. It sits inside padding which sits inside
+            the border which sits outside margin.
+          </p>
+        </div>
+      </div>
+
+      <div class="info">
+        <div><strong>Width</strong>: 320px (content width)</div>
+        <div><strong>Padding</strong>: 24px</div>
+        <div><strong>Border</strong>: 6px</div>
+        <div><strong>Margin</strong>: 24px (top/bottom)</div>
+      </div>
+
+      <section class="examples" aria-label="examples">
+        <div class="small-box">padding:8px; border:3px dashed</div>
+        <div class="small-box" style="padding: 20px; border-width: 8px">
+          padding:20px; border:8px
+        </div>
+        <div class="small-box" style="padding: 4px; margin: 24px">
+          padding:4px; margin:24px
+        </div>
+      </section>
+
+      <footer>
+        Tip: set <code>box-sizing: content-box</code> to make
+        <code>width</code> apply to content only, or
+        <code>box-sizing: border-box</code> to make width include padding &
+        border.
+      </footer>
+    </main>
+  </body>
+</html>

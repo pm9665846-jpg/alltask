@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Form Validation</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .container {
+        width: 320px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+
+      h2 {
+        margin-bottom: 15px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #45a049;
+      }
+
+      .error {
+        color: red;
+        font-size: 13px;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Contact Form</h2>
+
+      <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Your Name" />
+        <div class="error" id="nameError"></div>
+
+        <input type="text" id="email" placeholder="Your Email" />
+        <div class="error" id="emailError"></div>
+
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <div class="error" id="messageError"></div>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <script>
+      function validateForm() {
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let message = document.getElementById("message").value.trim();
+
+        let nameError = document.getElementById("nameError");
+        let emailError = document.getElementById("emailError");
+        let messageError = document.getElementById("messageError");
+
+        let isValid = true;
+
+        // Clear previous errors
+        nameError.innerHTML = "";
+        emailError.innerHTML = "";
+        messageError.innerHTML = "";
+
+        // Name validation
+        if (name === "") {
+          nameError.innerHTML = "Name is required";
+          isValid = false;
+        }
+
+        // Email validation
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+          emailError.innerHTML = "Email is required";
+          isValid = false;
+        } else if (!emailPattern.test(email)) {
+          emailError.innerHTML = "Enter a valid email";
+          isValid = false;
+        }
+
+        // Message validation (minimum 10 characters)
+        if (message === "") {
+          messageError.innerHTML = "Message cannot be empty";
+          isValid = false;
+        } else if (message.length < 10) {
+          messageError.innerHTML = "Message must be at least 10 characters long";
+          isValid = false;
+        }
+
+        return isValid;
+      }
+    </script>
+  </body>
+</html>
